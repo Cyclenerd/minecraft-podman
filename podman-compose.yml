@@ -1,0 +1,38 @@
+services:
+  minecraft:
+    # https://docker-minecraft-server.readthedocs.io/en/latest/versions/java/
+    image: docker.io/itzg/minecraft-server:latest
+    tty: true
+    stdin_open: true
+    ports:
+      - "25565:25565"
+    # https://docker-minecraft-server.readthedocs.io/en/latest/variables/
+    environment:
+      EULA: true
+      TYPE: VANILLA
+      DIFFICULTY: normal
+      MODE: survival
+      FORCE_GAMEMODE: true
+      INIT_MEMORY: 1G
+      MAX_MEMORY: 4G
+      MAX_PLAYERS: 8
+      SERVER_NAME: Seal Network
+      # https://mcutils.com/color-text-generator
+      # https://minecraft.wiki/w/Formatting_codes
+      MOTD: |
+        §5§lSeal§8§lNetwork §7| §9%TYPE% %VERSION%
+        The §acreepers§r here give §4hugs§r!
+      # Whitelist players for your Minecraft server
+      ENABLE_WHITELIST: true
+      OVERRIDE_WHITELIST: true
+      # https://mcuuid.net/
+      # N_ls - 8161a43c-fa4b-424f-a1e1-b0deb6079011
+      WHITELIST: |
+        8161a43c-fa4b-424f-a1e1-b0deb6079011
+      # https://mcutils.com/server-icon-converter
+      ICON: /server-icon.png
+      OVERRIDE_ICON: true
+    volumes:
+      # attach the relative directory 'data' to the container's /data path
+      - ./data:/data
+      - ./server-icon.png:/server-icon.png
